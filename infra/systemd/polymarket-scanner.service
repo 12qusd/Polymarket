@@ -1,0 +1,32 @@
+[Unit]
+Description=Polymarket Arbitrage Detection Engine
+Documentation=https://github.com/your-org/polymarket-arb
+After=network.target polymarket-ingestion.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=polymarket
+Group=polymarket
+WorkingDirectory=/opt/polymarket-arb/rig
+EnvironmentFile=/opt/polymarket-arb/.env
+ExecStart=/opt/polymarket-arb/venv/bin/python -m arb_engine.scanner
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=polymarket-scanner
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/polymarket-arb/rig/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
