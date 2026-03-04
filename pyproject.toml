@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polymarket-arbitrage"
+version = "0.2.0"
+description = "Polymarket arbitrage detection and execution engine with FastAPI + React frontend"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+dependencies = [
+    "py-clob-client>=0.22.0",
+    "httpx[socks]>=0.27.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "websockets>=12.0",
+    "aiosqlite>=0.20.0",
+    "apscheduler>=3.10.0",
+    "pandas>=2.0.0",
+    "pydantic>=2.5.0",
+    "scikit-learn>=1.4.0",
+    "plotly>=5.18.0",
+    "python-dotenv>=1.0.0",
+    "python-telegram-bot>=21.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+polymarket-arb = "polymarket.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["polymarket*", "arb_engine*", "execution*", "api*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
