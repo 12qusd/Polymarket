@@ -156,9 +156,31 @@ def check_staleness(
 # ---------------------------------------------------------------------------
 
 
+def check_resolution_date(
+    opportunity: ArbOpportunity,
+    max_resolution_days: int = 30,
+) -> tuple[bool, str]:
+    """Check that the opportunity resolves within the allowed window.
+
+    Args:
+        opportunity: The arbitrage opportunity to check.
+        max_resolution_days: Maximum acceptable days until resolution.
+
+    Returns:
+        (passes, reason) -- passes is True when the resolution date is
+        within the allowed window or when no end_date is available
+        (fall back to days_to_resolution on the opportunity).
+    """
+    days = opportunity.days_to_resolution
+    if days > max_resolution_days:
+        return False, f"Resolution too far out ({days} days > {max_resolution_days} max)"
+    return True, ""
+
+
 def full_feasibility_check(
     opportunity: ArbOpportunity,
     max_staleness_seconds: int = 30,
+    max_resolution_days: int = 30,
 ) -> dict:
     """Run all feasibility checks on a single opportunity.
 
@@ -170,6 +192,16 @@ def full_feasibility_check(
             max_size: float -- maximum executable notional (bottleneck)
     """
     legs = opportunity.legs
+
+    # --- Resolution date ---
+    res_ok, res_reason = check_resolution_date(opportunity, max_resolution_days)
+    if not res_ok:
+        return {
+            "feasible": False,
+            "reason": res_reason,
+            "adjusted_spread": 0.0,
+            "max_size": 0.0,
+        }
 
     # --- Staleness ---
     involved_markets = list({id(leg.market): leg.market for leg in legs}.values())

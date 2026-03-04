@@ -16,6 +16,7 @@ from polymarket.database import get_connection
 from polymarket.models import ArbOpportunity, NormalizedMarket
 
 from arb_engine.feasibility import full_feasibility_check
+from arb_engine.roi import filter_by_time_adjusted_roi
 from arb_engine.strategies.intra_market import detect_intra_market_arbs
 from arb_engine.strategies.cross_market import detect_cross_market_arbs
 from arb_engine.strategies.complementary import detect_complementary_arbs
@@ -119,6 +120,14 @@ class ArbScanner:
         # --- Filter quarantined market pairs ---
         all_opps = self._filter_quarantined(all_opps)
         logger.info("After quarantine filter: %d opportunities", len(all_opps))
+
+        # --- Time-adjusted ROI filter (before feasibility to reduce work) ---
+        all_opps = filter_by_time_adjusted_roi(
+            all_opps,
+            min_annualized_roi=config.min_annualized_roi,
+            max_resolution_days=config.max_resolution_days,
+        )
+        logger.info("After time-adjusted ROI filter: %d opportunities", len(all_opps))
 
         # --- Feasibility checks ---
         if not self.skip_feasibility:

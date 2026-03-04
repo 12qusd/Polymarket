@@ -155,6 +155,8 @@ class ArbOpportunity:
     days_to_resolution: int
     annualized_roi: float
     simple_roi: float
+    end_date: Optional[datetime] = None
+    hold_days: int = 0
     description: str = ""
     detected_at: Optional[datetime] = None
     metadata: dict = field(default_factory=dict)

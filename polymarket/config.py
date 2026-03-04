@@ -42,6 +42,9 @@ class Config:
     max_total_exposure: float = field(
         default_factory=lambda: float(os.getenv("MAX_TOTAL_EXPOSURE", "1000"))
     )
+    max_daily_loss: float = field(
+        default_factory=lambda: float(os.getenv("MAX_DAILY_LOSS", "50"))
+    )
 
     # Paper wallet
     paper_wallet_balance: float = field(
@@ -54,6 +57,12 @@ class Config:
     )
     min_profit_pct: float = field(
         default_factory=lambda: float(os.getenv("MIN_PROFIT_PCT", "0.5"))
+    )
+    min_annualized_roi: float = field(
+        default_factory=lambda: float(os.getenv("MIN_ANNUALIZED_ROI", "0.15"))
+    )
+    max_resolution_days: int = field(
+        default_factory=lambda: int(os.getenv("MAX_RESOLUTION_DAYS", "30"))
     )
     max_orderbook_markets: int = field(
         default_factory=lambda: int(os.getenv("MAX_ORDERBOOK_MARKETS", "500"))
