@@ -601,4 +601,4 @@ class TestEdgeCases:
         )
         # simple_roi ~ 0.082/0.90 ~ 9.1%
         # annualized = (1.091)^365 - 1 -> extremely large
-        assert metrics["annualized_roi"] > 100  # > 10,000%
+        assert metrics["annualized_roi"] >= 100  # >= 10,000% (capped at 100.0)
